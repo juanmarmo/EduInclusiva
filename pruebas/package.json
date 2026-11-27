@@ -1,0 +1,7 @@
+{
+  "name": "eduinclusiva-pruebas",
+  "private": true,
+  "description": "Dependencias de las pruebas de accesibilidad de EduInclusiva",
+  "scripts": { "contraste": "node contraste.js" },
+  "devDependencies": { "axe-core": "^4.10.0" }
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" width="260" height="200">
+  <!-- Fondo -->
+  <rect x="0" y="0" width="260" height="200" rx="18" fill="#e0e7ff"/>
+  <!-- Mesa -->
+  <rect x="20" y="130" width="220" height="10" rx="4" fill="#3730a3"/>
+  <rect x="40" y="140" width="8" height="45" fill="#3730a3"/>
+  <rect x="212" y="140" width="8" height="45" fill="#3730a3"/>
+  <!-- Computador con subtítulos -->
+  <rect x="150" y="70" width="80" height="55" rx="6" fill="#1e1b4b"/>
+  <rect x="156" y="76" width="68" height="40" rx="3" fill="#ffffff"/>
+  <circle cx="190" cy="92" r="9" fill="#f59e0b"/>
+  <rect x="162" y="106" width="56" height="6" rx="2" fill="#1e1b4b"/>
+  <rect x="180" y="125" width="20" height="5" fill="#1e1b4b"/>
+  <!-- Libro abierto -->
+  <path d="M95 126 L120 118 L145 126 L145 130 L95 130 Z" fill="#ffffff" stroke="#3730a3" stroke-width="2"/>
+  <line x1="120" y1="118" x2="120" y2="130" stroke="#3730a3" stroke-width="2"/>
+  <!-- Tutora (de pie) -->
+  <circle cx="125" cy="48" r="13" fill="#92400e"/>
+  <path d="M110 46 Q125 25 140 46 Q138 36 125 34 Q112 36 110 46 Z" fill="#1f2937"/>
+  <path d="M108 112 Q108 70 125 66 Q142 70 142 112 Z" fill="#059669"/>
+  <path d="M140 80 L150 100 L140 112" stroke="#92400e" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- Estudiante en silla de ruedas -->
+  <circle cx="62" cy="70" r="12" fill="#d6a77a"/>
+  <path d="M50 66 Q62 52 74 66 Q72 58 62 57 Q52 58 50 66 Z" fill="#7c2d12"/>
+  <path d="M48 118 Q48 88 62 84 Q76 88 76 118 Z" fill="#4338ca"/>
+  <path d="M74 96 L95 112" stroke="#d6a77a" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="58" cy="150" r="24" fill="none" stroke="#1f2937" stroke-width="5"/>
+  <circle cx="58" cy="150" r="4" fill="#1f2937"/>
+  <path d="M40 118 L80 118 L84 140" stroke="#1f2937" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M40 118 L36 92" stroke="#1f2937" stroke-width="5" stroke-linecap="round"/>
+</svg>

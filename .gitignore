@@ -1,0 +1,16 @@
+# Dependencias
+node_modules/
+
+# Datos locales de MongoDB
+backend/data/
+
+# Variables de entorno: NUNCA se suben al repositorio
+.env
+.env.*
+!.env.example
+
+# Archivos generados
+pruebas/capturas/
+coverage/
+*.log
+.DS_Store

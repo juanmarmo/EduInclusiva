@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EduInclusiva: plataforma comunitaria de tutorías accesibles que conecta estudiantes con tutores voluntarios.">
+    <title>Inicio — EduInclusiva</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- OPERABLE 2.4.1: enlace para saltar bloques repetidos -->
+    <a href="#contenido" class="skip-link" id="skip-link">Saltar al contenido principal</a>
+    <a href="#menu-principal" class="skip-link" id="skip-menu">Saltar al menú de navegación</a>
+
+    <div class="layout">
+
+        <!-- Encabezado superior -->
+        <header class="topbar">
+            <button type="button" class="btn btn--ghost topbar__menu" id="btn-menu"
+                    aria-expanded="false" aria-controls="menu-principal">
+                <span aria-hidden="true">☰</span> Menú
+            </button>
+
+            <p class="topbar__brand"><span aria-hidden="true">📚</span> EduInclusiva</p>
+
+            <div class="topbar__actions">
+                <!-- PERCEPTIBLE 1.4.4 / 1.4.3: ajustes de visualización -->
+                <div class="disclosure">
+                    <button type="button" class="btn btn--ghost" id="btn-ajustes"
+                            aria-expanded="false" aria-controls="panel-ajustes">
+                        <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22">
+                            <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                            <circle cx="12" cy="6.6" r="1.7" fill="currentColor"/>
+                            <path d="M6.5 9.4 12 10.4l5.5-1M12 10.4v4.2m0 0-2.4 4.6M12 14.6l2.4 4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg> Accesibilidad
+                    </button>
+                    <div class="disclosure__panel" id="panel-ajustes" hidden>
+                        <h2 class="disclosure__title">Ajustes de visualización</h2>
+                        <fieldset class="field">
+                            <legend>Tamaño del texto</legend>
+                            <div class="radio-row">
+                                <label><input type="radio" name="tamano-texto" value="normal" checked> Normal</label>
+                                <label><input type="radio" name="tamano-texto" value="grande"> Grande</label>
+                                <label><input type="radio" name="tamano-texto" value="muy-grande"> Muy grande</label>
+                            </div>
+                        </fieldset>
+                        <div class="check">
+                            <input type="checkbox" id="ajuste-contraste">
+                            <label for="ajuste-contraste">Alto contraste</label>
+                        </div>
+                        <div class="check">
+                            <input type="checkbox" id="ajuste-movimiento">
+                            <label for="ajuste-movimiento">Reducir animaciones</label>
+                        </div>
+                        <div class="check">
+                            <input type="checkbox" id="ajuste-enlaces">
+                            <label for="ajuste-enlaces">Subrayar todos los enlaces</label>
+                        </div>
+                        <button type="button" class="btn btn--secondary btn--small" id="btn-cerrar-ajustes">Cerrar ajustes</button>
+                    </div>
+                </div>
+
+                <div class="user-chip" id="user-chip">
+                    <span class="avatar" aria-hidden="true" id="user-avatar">?</span>
+                    <span class="user-chip__text">
+                        <span id="user-name">Visitante</span>
+                        <span class="user-chip__role" id="user-role">Sin sesión</span>
+                    </span>
+                </div>
+                <button type="button" class="btn btn--secondary btn--small" id="btn-salir" hidden>Cerrar sesión</button>
+            </div>
+        </header>
+
+        <!-- Menú lateral (en móvil se despliega con el botón "Menú") -->
+        <nav class="sidebar" id="menu-principal" aria-label="Navegación principal">
+            <ul class="sidebar__list" id="lista-navegacion">
+                <li><a href="#inicio" class="nav-link" data-route="inicio"><span aria-hidden="true">🏠</span> Inicio</a></li>
+                <li data-visible="anonimo"><a href="#acceso" class="nav-link" data-route="acceso"><span aria-hidden="true">🔑</span> Ingresar o registrarse</a></li>
+                <li data-visible="autenticado"><a href="#perfil" class="nav-link" data-route="perfil"><span aria-hidden="true">👤</span> Mi perfil académico</a></li>
+                <li data-visible="tutor"><a href="#disponibilidad" class="nav-link" data-route="disponibilidad"><span aria-hidden="true">🕒</span> Mi disponibilidad</a></li>
+                <li data-visible="estudiante"><a href="#agendar" class="nav-link" data-route="agendar"><span aria-hidden="true">📅</span> Agendar tutoría</a></li>
+                <li data-visible="autenticado"><a href="#buscar" class="nav-link" data-route="buscar"><span aria-hidden="true">🔍</span> Buscar usuarios</a></li>
+                <li data-visible="autenticado"><a href="#mensajes" class="nav-link" data-route="mensajes"><span aria-hidden="true">💬</span> Mensajes</a></li>
+                <li data-visible="autenticado"><a href="#historial" class="nav-link" data-route="historial"><span aria-hidden="true">📖</span> Historial de tutorías</a></li>
+                <li data-visible="admin"><a href="#admin" class="nav-link" data-route="admin"><span aria-hidden="true">⚙️</span> Panel administrativo</a></li>
+            </ul>
+            <p class="sidebar__ods">
+                <span aria-hidden="true">🌍</span> ODS 4 y 10: Educación de calidad y reducción de desigualdades
+            </p>
+        </nav>
+
+        <div class="page">
+            <main id="contenido" tabindex="-1">
+                <h1 id="titulo-pagina" tabindex="-1">Bienvenido a EduInclusiva</h1>
+
+                <!-- Mensajes de estado: se anuncian a lectores de pantalla y no desaparecen solos (2.2.1) -->
+                <div id="estado" class="status" role="status" aria-live="polite"></div>
+
+                <!-- ========== INICIO ========== -->
+                <section id="seccion-inicio" class="view" data-title="Bienvenido a EduInclusiva" aria-labelledby="hero-titulo">
+                    <div class="hero">
+                        <div class="hero__text">
+                            <h2 id="hero-titulo">Educación sin barreras para todos</h2>
+                            <p>Conectamos estudiantes, tutores voluntarios y recursos académicos accesibles para fomentar la igualdad de oportunidades en nuestra comunidad.</p>
+                            <p class="hero__cta" id="hero-cta">
+                                <a href="#acceso" class="btn btn--light">Crear una cuenta o ingresar</a>
+                            </p>
+                        </div>
+                        <!-- PERCEPTIBLE 1.1.1: imagen con alternativa de texto -->
+                        <img class="hero__img" src="img/tutoria.svg" width="260" height="200"
+                             alt="Ilustración: una tutora y un estudiante en silla de ruedas revisan juntos un libro frente a un computador con subtítulos.">
+                    </div>
+
+                    <h2 class="section-title">¿Qué puedes hacer en EduInclusiva?</h2>
+                    <ul class="cards cards--3">
+                        <li class="card">
+                            <h3><span aria-hidden="true">📅</span> Clases accesibles</h3>
+                            <p>Reserva tutorías adaptadas a tus necesidades de aprendizaje, en modalidad virtual o presencial.</p>
+                        </li>
+                        <li class="card">
+                            <h3><span aria-hidden="true">💬</span> Comunidad activa</h3>
+                            <p>Comunícate directamente con mentores y compañeros mediante la mensajería interna.</p>
+                        </li>
+                        <li class="card">
+                            <h3><span aria-hidden="true">📖</span> Gestión centralizada</h3>
+                            <p>Consulta el historial de tus tutorías y monitorea tu progreso académico en un solo lugar.</p>
+                        </li>
+                    </ul>
+
+                    <div class="grid-2 inicio-info">
+                        <div class="panel">
+                            <h2>¿Cómo funciona?</h2>
+                            <ol class="steps">
+                                <li><strong>Regístrate</strong> como estudiante o como tutor voluntario.</li>
+                                <li><strong>Completa tu perfil académico</strong> e indica tus necesidades de accesibilidad.</li>
+                                <li>Si eres tutor, <strong>publica tu disponibilidad horaria</strong>. Si eres estudiante, <strong>agenda una tutoría</strong>.</li>
+                                <li><strong>Conversa</strong> con tu tutor o estudiante y consulta tu <strong>historial</strong>.</li>
+                            </ol>
+                        </div>
+                        <div class="panel">
+                            <h2>Nuestro compromiso de accesibilidad</h2>
+                            <ul class="checklist">
+                                <li>Navegación completa con teclado y enlace para saltar al contenido.</li>
+                                <li>Texto ampliable, modo de alto contraste y opción para reducir animaciones.</li>
+                                <li>Compatible con lectores de pantalla como NVDA, JAWS y VoiceOver.</li>
+                                <li>Diseño adaptable a celulares, tabletas y computadores.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== ACCESO: INICIO DE SESIÓN Y REGISTRO ========== -->
+                <section id="seccion-acceso" class="view" data-title="Ingresar o registrarse" aria-label="Ingresar o registrarse" hidden>
+                    <div class="grid-2">
+                        <div class="panel">
+                            <h2 id="titulo-login">Iniciar sesión</h2>
+                            <form id="form-login" novalidate aria-labelledby="titulo-login">
+                                <div class="error-summary" id="login-resumen" tabindex="-1" hidden></div>
+                                <div class="field">
+                                    <label for="login-email">Correo electrónico <span class="req">(obligatorio)</span></label>
+                                    <input type="email" id="login-email" name="email" autocomplete="email" required aria-describedby="login-email-error">
+                                    <p class="field__error" id="login-email-error" hidden></p>
+                                </div>
+                                <div class="field">
+                                    <label for="login-password">Contraseña <span class="req">(obligatorio)</span></label>
+                                    <div class="password">
+                                        <input type="password" id="login-password" name="password" autocomplete="current-password" required aria-describedby="login-password-error">
+                                        <button type="button" class="btn btn--secondary btn--small js-toggle-password" data-target="login-password" aria-pressed="false">Mostrar contraseña</button>
+                                    </div>
+                                    <p class="field__error" id="login-password-error" hidden></p>
+                                </div>
+                                <button type="submit" class="btn btn--primary btn--block">Ingresar</button>
+                            </form>
+
+                            <!-- OAuth 2.0 con Google: solo se muestra si el servidor tiene configuradas las credenciales -->
+                            <div class="google-acceso" id="google-acceso" hidden>
+                                <p class="separador">o</p>
+                                <a class="btn btn--secondary btn--block" id="btn-google" href="/api/auth/google" aria-describedby="google-ayuda">Continuar con Google</a>
+                                <p class="field__hint" id="google-ayuda">Irás a la página de Google para confirmar tu identidad y luego volverás a EduInclusiva.</p>
+                            </div>
+
+                            <details class="demo">
+                                <summary>Cuentas de demostración</summary>
+                                <p>Todas usan la contraseña <code>Demo1234</code>:</p>
+                                <ul>
+                                    <li>Estudiante: <code>ana@eduinclusiva.co</code></li>
+                                    <li>Tutor: <code>carlos@eduinclusiva.co</code></li>
+                                    <li>Administrador: <code>admin@eduinclusiva.co</code></li>
+                                </ul>
+                            </details>
+                        </div>
+
+                        <div class="panel">
+                            <h2 id="titulo-registro">Crear una cuenta</h2>
+                            <form id="form-registro" novalidate aria-labelledby="titulo-registro">
+                                <div class="error-summary" id="registro-resumen" tabindex="-1" hidden></div>
+                                <div class="field">
+                                    <label for="reg-nombre">Nombre completo <span class="req">(obligatorio)</span></label>
+                                    <input type="text" id="reg-nombre" name="nombre" autocomplete="name" required aria-describedby="reg-nombre-error">
+                                    <p class="field__error" id="reg-nombre-error" hidden></p>
+                                </div>
+                                <div class="field">
+                                    <label for="reg-email">Correo electrónico <span class="req">(obligatorio)</span></label>
+                                    <input type="email" id="reg-email" name="email" autocomplete="email" required aria-describedby="reg-email-ayuda reg-email-error">
+                                    <p class="field__hint" id="reg-email-ayuda">Ejemplo: nombre@correo.com</p>
+                                    <p class="field__error" id="reg-email-error" hidden></p>
+                                </div>
+                                <fieldset class="field" aria-describedby="reg-rol-error">
+                                    <legend>¿Cómo vas a participar? <span class="req">(obligatorio)</span></legend>
+                                    <div class="radio-row">
+                                        <label><input type="radio" name="rol" value="estudiante" id="reg-rol-estudiante" checked> Estudiante</label>
+                                        <label><input type="radio" name="rol" value="tutor" id="reg-rol-tutor"> Tutor o docente voluntario</label>
+                                    </div>
+                                    <p class="field__error" id="reg-rol-error" hidden></p>
+                                </fieldset>
+                                <div class="field">
+                                    <label for="reg-password">Contraseña <span class="req">(obligatorio)</span></label>
+                                    <div class="password">
+                                        <input type="password" id="reg-password" name="password" autocomplete="new-password" required aria-describedby="reg-password-ayuda reg-password-error">
+                                        <button type="button" class="btn btn--secondary btn--small js-toggle-password" data-target="reg-password" aria-pressed="false">Mostrar contraseña</button>
+                                    </div>
+                                    <p class="field__hint" id="reg-password-ayuda">Mínimo 8 caracteres, con al menos una letra y un número. Puedes pegarla desde tu gestor de contraseñas.</p>
+                                    <p class="field__error" id="reg-password-error" hidden></p>
+                                </div>
+                                <button type="submit" class="btn btn--primary btn--block">Crear cuenta</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== PERFIL ACADÉMICO ========== -->
+                <section id="seccion-perfil" class="view" data-title="Mi perfil académico" aria-label="Mi perfil académico" hidden>
+                    <div class="panel">
+                        <h2 id="titulo-form-perfil">Datos del perfil</h2>
+                        <p class="muted">Los campos marcados como obligatorios deben completarse para guardar.</p>
+                        <form id="form-perfil" novalidate aria-labelledby="titulo-form-perfil">
+                            <div class="error-summary" id="perfil-resumen" tabindex="-1" hidden></div>
+                            <div class="form-grid">
+                            <div class="field">
+                                <label for="perfil-nombre">Nombre completo <span class="req">(obligatorio)</span></label>
+                                <input type="text" id="perfil-nombre" name="nombre" autocomplete="name" required aria-describedby="perfil-nombre-error">
+                                <p class="field__error" id="perfil-nombre-error" hidden></p>
+                            </div>
+                            <div class="field">
+                                <label for="perfil-email">Correo electrónico <span class="req">(obligatorio)</span></label>
+                                <input type="email" id="perfil-email" name="email" autocomplete="email" required aria-describedby="perfil-email-error">
+                                <p class="field__error" id="perfil-email-error" hidden></p>
+                            </div>
+                            <div class="field">
+                                <label for="perfil-rol">Rol en la plataforma</label>
+                                <input type="text" id="perfil-rol" name="rol" readonly aria-describedby="perfil-rol-ayuda">
+                                <p class="field__hint" id="perfil-rol-ayuda">Solo un administrador puede cambiar el rol.</p>
+                            </div>
+                            <div class="field">
+                                <label for="perfil-nivel">Nivel educativo</label>
+                                <select id="perfil-nivel" name="nivel">
+                                    <option value="">Selecciona una opción</option>
+                                    <option>Básica primaria</option>
+                                    <option>Básica secundaria</option>
+                                    <option>Media (10.° y 11.°)</option>
+                                    <option>Técnico o tecnológico</option>
+                                    <option>Universitario</option>
+                                    <option>Posgrado</option>
+                                </select>
+                            </div>
+                            <div class="field field--wide">
+                                <label for="perfil-materias" id="perfil-materias-label">Materias de interés</label>
+                                <input type="text" id="perfil-materias" name="materias" aria-describedby="perfil-materias-ayuda">
+                                <p class="field__hint" id="perfil-materias-ayuda">Sepáralas con comas. Ejemplo: Matemáticas, Lectura, Inglés.</p>
+                            </div>
+                            <div class="field field--wide">
+                                <label for="perfil-bio">Sobre mí</label>
+                                <textarea id="perfil-bio" name="bio" rows="3"></textarea>
+                            </div>
+                            <fieldset class="field field--full">
+                                <legend>Necesidades de accesibilidad o preferencias</legend>
+                                <div class="check-grid">
+                                    <label><input type="checkbox" name="acc" value="Subtítulos en sesiones virtuales"> Subtítulos en sesiones virtuales</label>
+                                    <label><input type="checkbox" name="acc" value="Intérprete de lengua de señas"> Intérprete de lengua de señas</label>
+                                    <label><input type="checkbox" name="acc" value="Material en letra grande"> Material en letra grande</label>
+                                    <label><input type="checkbox" name="acc" value="Compatibilidad con lector de pantalla"> Compatibilidad con lector de pantalla</label>
+                                    <label><input type="checkbox" name="acc" value="Más tiempo en las actividades"> Más tiempo en las actividades</label>
+                                    <label><input type="checkbox" name="acc" value="Espacio físico accesible"> Espacio físico accesible</label>
+                                </div>
+                            </fieldset>
+                            <div class="field field--full">
+                                <label for="perfil-acc-otro">Otras necesidades (opcional)</label>
+                                <textarea id="perfil-acc-otro" name="accOtro" rows="2"></textarea>
+                            </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn--primary">Guardar perfil</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="panel">
+                        <h2 id="titulo-form-password">Cambiar contraseña</h2>
+                        <form id="form-password" novalidate aria-labelledby="titulo-form-password">
+                            <div class="error-summary" id="password-resumen" tabindex="-1" hidden></div>
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label for="pass-actual">Contraseña actual</label>
+                                    <div class="password">
+                                        <input type="password" id="pass-actual" name="actual" autocomplete="current-password" aria-describedby="pass-actual-ayuda pass-actual-error">
+                                        <button type="button" class="btn btn--secondary btn--small js-toggle-password" data-target="pass-actual" aria-pressed="false">Mostrar contraseña</button>
+                                    </div>
+                                    <p class="field__hint" id="pass-actual-ayuda">Por seguridad, confirma tu contraseña actual.</p>
+                                    <p class="field__error" id="pass-actual-error" hidden></p>
+                                </div>
+                                <div class="field">
+                                    <label for="pass-nueva">Nueva contraseña <span class="req">(obligatorio)</span></label>
+                                    <div class="password">
+                                        <input type="password" id="pass-nueva" name="nueva" autocomplete="new-password" required aria-describedby="pass-nueva-ayuda pass-nueva-error">
+                                        <button type="button" class="btn btn--secondary btn--small js-toggle-password" data-target="pass-nueva" aria-pressed="false">Mostrar contraseña</button>
+                                    </div>
+                                    <p class="field__hint" id="pass-nueva-ayuda">Mínimo 8 caracteres, con al menos una letra y un número.</p>
+                                    <p class="field__error" id="pass-nueva-error" hidden></p>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn--primary">Actualizar contraseña</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- ========== DISPONIBILIDAD (TUTOR) ========== -->
+                <section id="seccion-disponibilidad" class="view" data-title="Mi disponibilidad horaria" aria-label="Mi disponibilidad horaria" hidden>
+                    <div class="grid-2 grid-2--wide-right">
+                        <div class="panel">
+                            <h2 id="titulo-form-slot">Publicar un horario</h2>
+                            <form id="form-slot" novalidate aria-labelledby="titulo-form-slot">
+                                <div class="error-summary" id="slot-resumen" tabindex="-1" hidden></div>
+                                <div class="field">
+                                    <label for="slot-materia">Materia <span class="req">(obligatorio)</span></label>
+                                    <input type="text" id="slot-materia" name="materia" list="lista-materias" required aria-describedby="slot-materia-error">
+                                    <datalist id="lista-materias">
+                                        <option value="Matemáticas básicas"></option>
+                                        <option value="Lectura y escritura"></option>
+                                        <option value="Inglés"></option>
+                                        <option value="Ciencias naturales"></option>
+                                        <option value="Informática"></option>
+                                    </datalist>
+                                    <p class="field__error" id="slot-materia-error" hidden></p>
+                                </div>
+                                <div class="field">
+                                    <label for="slot-fecha">Fecha <span class="req">(obligatorio)</span></label>
+                                    <input type="date" id="slot-fecha" name="fecha" required aria-describedby="slot-fecha-error">
+                                    <p class="field__error" id="slot-fecha-error" hidden></p>
+                                </div>
+                                <div class="field">
+                                    <label for="slot-hora">Hora de inicio <span class="req">(obligatorio)</span></label>
+                                    <input type="time" id="slot-hora" name="hora" required aria-describedby="slot-hora-error">
+                                    <p class="field__error" id="slot-hora-error" hidden></p>
+                                </div>
+                                <div class="field">
+                                    <label for="slot-duracion">Duración</label>
+                                    <select id="slot-duracion" name="duracion">
+                                        <option value="30">30 minutos</option>
+                                        <option value="60" selected>1 hora</option>
+                                        <option value="90">1 hora y 30 minutos</option>
+                                        <option value="120">2 horas</option>
+                                    </select>
+                                </div>
+                                <fieldset class="field">
+                                    <legend>Modalidad</legend>
+                                    <div class="radio-row">
+                                        <label><input type="radio" name="modalidad" value="Virtual" checked> Virtual</label>
+                                        <label><input type="radio" name="modalidad" value="Presencial"> Presencial</label>
+                                    </div>
+                                </fieldset>
+                                <button type="submit" class="btn btn--primary btn--block">Publicar horario</button>
+                            </form>
+                        </div>
+
+                        <div class="panel">
+                            <h2 id="titulo-mis-slots">Horarios publicados</h2>
+                            <div class="table-wrap" role="region" aria-labelledby="titulo-mis-slots">
+                                <table class="table">
+                                    <caption class="sr-only">Tus horarios publicados, con su estado y acciones</caption>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Materia</th>
+                                            <th scope="col">Fecha y hora</th>
+                                            <th scope="col">Modalidad</th>
+                                            <th scope="col">Estado</th>
+                                            <th scope="col">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabla-slots"></tbody>
+                                </table>
+                            </div>
+                            <p class="empty" id="slots-vacio" hidden>Aún no has publicado horarios.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== AGENDAR (ESTUDIANTE) ========== -->
+                <section id="seccion-agendar" class="view" data-title="Agendar una tutoría" aria-label="Agendar una tutoría" hidden>
+                    <div class="panel">
+                        <h2 id="titulo-disponibles">Horarios disponibles</h2>
+                        <p class="muted">Elige un horario publicado por un tutor. Te pediremos confirmar antes de reservar.</p>
+                        <div class="filters">
+                            <div class="field field--inline">
+                                <label for="filtro-materia">Filtrar por materia</label>
+                                <select id="filtro-materia">
+                                    <option value="">Todas las materias</option>
+                                </select>
+                            </div>
+                            <div class="field field--inline">
+                                <label for="filtro-modalidad">Modalidad</label>
+                                <select id="filtro-modalidad">
+                                    <option value="">Todas</option>
+                                    <option>Virtual</option>
+                                    <option>Presencial</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p class="muted" id="conteo-disponibles" aria-live="polite"></p>
+                        <ul class="cards cards--2" id="lista-disponibles" aria-labelledby="titulo-disponibles"></ul>
+                    </div>
+
+                    <div class="panel">
+                        <h2 id="titulo-proximas">Mis próximas tutorías</h2>
+                        <ul class="list" id="lista-proximas" aria-labelledby="titulo-proximas"></ul>
+                        <p class="empty" id="proximas-vacio" hidden>No tienes tutorías agendadas.</p>
+                    </div>
+                </section>
+
+                <!-- ========== BUSCAR USUARIOS ========== -->
+                <section id="seccion-buscar" class="view" data-title="Buscar usuarios" aria-label="Buscar usuarios" hidden>
+                    <div class="buscar-grid">
+                        <div class="panel">
+                            <h2 id="titulo-busqueda">Buscar en la comunidad</h2>
+                            <p class="muted">Encuentra tutores y estudiantes por nombre o por materia. No importan las tildes ni las mayúsculas.</p>
+                            <search>
+                                <form id="form-busqueda" class="filters" aria-labelledby="titulo-busqueda" novalidate>
+                                    <div class="field field--inline field--grow">
+                                        <label for="busqueda-texto">Nombre o materia</label>
+                                        <input type="search" id="busqueda-texto" aria-describedby="busqueda-ayuda">
+                                        <p class="field__hint" id="busqueda-ayuda">Ejemplo: Sofía, matemáticas, inglés.</p>
+                                    </div>
+                                    <div class="field field--inline">
+                                        <label for="busqueda-rol">Rol</label>
+                                        <select id="busqueda-rol">
+                                            <option value="">Todos</option>
+                                            <option value="tutor">Tutores</option>
+                                            <option value="estudiante">Estudiantes</option>
+                                            <option value="admin">Administradores</option>
+                                        </select>
+                                    </div>
+                                    <div class="field field--inline field--boton">
+                                        <button type="submit" class="btn btn--primary">Buscar</button>
+                                    </div>
+                                </form>
+                            </search>
+                            <p class="muted" id="conteo-busqueda" aria-live="polite"></p>
+                            <ul class="cards cards--usuarios" id="resultados-busqueda" aria-labelledby="titulo-busqueda"></ul>
+                            <p class="empty" id="busqueda-vacio" hidden>No encontramos usuarios con esa búsqueda. Prueba con otro nombre o materia.</p>
+                        </div>
+                        <div class="panel perfil-detalle" id="perfil-detalle" hidden>
+                            <h2 id="titulo-detalle" tabindex="-1">Perfil</h2>
+                            <div id="detalle-contenido"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== MENSAJERÍA ========== -->
+                <section id="seccion-mensajes" class="view" data-title="Centro de mensajería" aria-label="Centro de mensajería" hidden>
+                    <div class="chat panel">
+                        <div class="chat__contacts">
+                            <h2 id="titulo-contactos">Conversaciones</h2>
+                            <ul class="contact-list" id="lista-contactos" aria-labelledby="titulo-contactos"></ul>
+                        </div>
+                        <div class="chat__conversation">
+                            <h2 id="titulo-conversacion">Selecciona una conversación</h2>
+                            <!-- PERCEPTIBLE/OPERABLE: el historial es una región "log" que anuncia mensajes nuevos -->
+                            <div class="messages" id="registro-mensajes" role="log" aria-labelledby="titulo-conversacion">
+                                <ol class="messages__list" id="lista-mensajes"></ol>
+                            </div>
+                            <form id="form-mensaje" class="chat__form" novalidate hidden>
+                                <label for="mensaje-texto" id="mensaje-label">Escribe un mensaje</label>
+                                <div class="chat__input-row">
+                                    <textarea id="mensaje-texto" name="texto" rows="2" aria-describedby="mensaje-ayuda mensaje-error"></textarea>
+                                    <button type="submit" class="btn btn--primary">Enviar</button>
+                                </div>
+                                <p class="field__hint" id="mensaje-ayuda">Presiona Ctrl + Enter para enviar desde el cuadro de texto.</p>
+                                <p class="field__error" id="mensaje-error" hidden></p>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== HISTORIAL ========== -->
+                <section id="seccion-historial" class="view" data-title="Historial de tutorías" aria-label="Historial de tutorías" hidden>
+                    <div class="stats" id="historial-resumen"></div>
+                    <div class="panel">
+                        <h2 id="titulo-historial">Tutorías</h2>
+                        <div class="filters">
+                            <div class="field field--inline">
+                                <label for="filtro-estado">Mostrar</label>
+                                <select id="filtro-estado">
+                                    <option value="">Todas</option>
+                                    <option value="realizada">Realizadas</option>
+                                    <option value="agendada">Agendadas</option>
+                                    <option value="cancelada">Canceladas</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="table-wrap" role="region" aria-labelledby="titulo-historial">
+                            <table class="table">
+                                <caption class="sr-only">Historial de tutorías con fecha, materia, participante, estado y acciones</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Fecha y hora</th>
+                                        <th scope="col">Materia</th>
+                                        <th scope="col" id="col-participante">Participante</th>
+                                        <th scope="col">Modalidad</th>
+                                        <th scope="col">Estado</th>
+                                        <th scope="col">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-historial"></tbody>
+                            </table>
+                        </div>
+                        <p class="empty" id="historial-vacio" hidden>No hay tutorías para mostrar con este filtro.</p>
+                    </div>
+                </section>
+
+                <!-- ========== PANEL ADMINISTRATIVO ========== -->
+                <section id="seccion-admin" class="view" data-title="Panel de administración" aria-label="Panel de administración" hidden>
+                    <div class="stats" id="admin-stats"></div>
+                    <div class="panel">
+                        <h2 id="titulo-usuarios">Gestión de usuarios</h2>
+                        <div class="filters">
+                            <div class="field field--inline">
+                                <label for="buscar-usuario">Buscar por nombre o correo</label>
+                                <input type="search" id="buscar-usuario">
+                            </div>
+                            <div class="field field--inline">
+                                <label for="filtro-rol">Rol</label>
+                                <select id="filtro-rol">
+                                    <option value="">Todos</option>
+                                    <option value="estudiante">Estudiantes</option>
+                                    <option value="tutor">Tutores</option>
+                                    <option value="admin">Administradores</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p class="muted" id="conteo-usuarios" aria-live="polite"></p>
+                        <div class="table-wrap" role="region" aria-labelledby="titulo-usuarios">
+                            <table class="table">
+                                <caption class="sr-only">Usuarios registrados con rol, estado y acciones</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Nombre</th>
+                                        <th scope="col">Correo</th>
+                                        <th scope="col">Rol</th>
+                                        <th scope="col">Estado</th>
+                                        <th scope="col">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-usuarios"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="footer">
+                <p>EduInclusiva · Proyecto académico de Programación Web · <a href="#ayuda" id="link-ayuda">Ayuda y accesibilidad</a></p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Diálogo de confirmación (OPERABLE: Escape lo cierra y el foco vuelve al botón que lo abrió) -->
+    <dialog id="dialogo" aria-labelledby="dialogo-titulo" aria-describedby="dialogo-texto">
+        <h2 id="dialogo-titulo">Confirmar</h2>
+        <div id="dialogo-texto"></div>
+        <div class="dialog__actions">
+            <button type="button" class="btn btn--secondary" id="dialogo-cancelar">Cancelar</button>
+            <button type="button" class="btn btn--primary" id="dialogo-confirmar">Confirmar</button>
+        </div>
+    </dialog>
+
+    <!-- Diálogo de ayuda: misma ubicación en todas las vistas -->
+    <dialog id="dialogo-ayuda" aria-labelledby="ayuda-titulo">
+        <h2 id="ayuda-titulo">Ayuda y accesibilidad</h2>
+        <p>Esta plataforma se puede usar completamente con el teclado:</p>
+        <ul>
+            <li><kbd>Tab</kbd> y <kbd>Shift</kbd> + <kbd>Tab</kbd>: moverse entre enlaces, botones y campos.</li>
+            <li><kbd>Enter</kbd> o <kbd>Espacio</kbd>: activar botones y opciones.</li>
+            <li><kbd>Escape</kbd>: cerrar menús, ajustes y diálogos.</li>
+            <li>El primer enlace de cada página permite saltar al contenido principal.</li>
+        </ul>
+        <p>En el botón <strong>Accesibilidad</strong> de la parte superior puedes agrandar el texto, activar alto contraste y reducir animaciones.</p>
+        <div class="dialog__actions">
+            <button type="button" class="btn btn--primary" id="ayuda-cerrar">Cerrar ayuda</button>
+        </div>
+    </dialog>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

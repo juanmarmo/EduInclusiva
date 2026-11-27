@@ -1,0 +1,34 @@
+# Despliegue en Render (plan gratuito) con un "Blueprint".
+# Render → New → Blueprint → elegir este repositorio. Pedirá los valores marcados con sync: false.
+services:
+  - type: web
+    name: eduinclusiva
+    runtime: node
+    plan: free
+    region: virginia
+    buildCommand: npm ci --omit=dev --prefix backend
+    startCommand: npm start --prefix backend
+    healthCheckPath: /api/salud
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: TZ
+        value: America/Bogota
+      - key: TRUST_PROXY
+        value: "1"
+      - key: JWT_SECRET
+        generateValue: true        # Render genera un secreto largo y aleatorio
+      - key: JWT_EXPIRES_IN
+        value: 1h
+      - key: MONGODB_URI
+        sync: false                # pegar la cadena de conexión de MongoDB Atlas
+      - key: SEED_DEMO
+        value: "true"              # carga las cuentas de demostración si la base está vacía
+      - key: GOOGLE_CLIENT_ID
+        sync: false                # opcional: dejar vacío si no se usa Google
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_CALLBACK_URL
+        sync: false                # https://<su-servicio>.onrender.com/api/auth/google/callback
